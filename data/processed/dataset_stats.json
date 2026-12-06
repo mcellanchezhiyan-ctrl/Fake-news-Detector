@@ -1,0 +1,46 @@
+{
+  "source": "True.csv + Fake.csv",
+  "total_samples": 39103,
+  "class_counts": {
+    "REAL": 21196,
+    "FAKE": 17907
+  },
+  "class_distribution": {
+    "REAL": {
+      "count": 21196,
+      "percentage": 54.21
+    },
+    "FAKE": {
+      "count": 17907,
+      "percentage": 45.79
+    }
+  },
+  "word_count_stats": {
+    "mean": 410.45,
+    "median": 378.0,
+    "min": 2,
+    "max": 8148
+  },
+  "char_count_stats": {
+    "mean": 2504.59,
+    "median": 2287.0,
+    "min": 29,
+    "max": 51892
+  },
+  "subjects": {
+    "politicsNews": 11216,
+    "worldnews": 9980,
+    "News": 9050,
+    "politics": 6837,
+    "US_News": 783,
+    "left-news": 705,
+    "Government News": 532
+  },
+  "cleaning_report": {
+    "initial_rows": 44898,
+    "missing_labels_removed": 0,
+    "empty_text_removed": 0,
+    "duplicates_removed": 5795,
+    "final_rows": 39103
+  }
+}

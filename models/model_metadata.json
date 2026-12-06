@@ -1,0 +1,273 @@
+{
+  "selected_model": "Linear Support Vector Machine",
+  "supports_predict_proba": false,
+  "supports_decision_function": true,
+  "trained_at_utc": "2026-12-06T13:18:12.165990+00:00",
+  "dataset_stats": {
+    "source": "True.csv + Fake.csv",
+    "total_samples": 39103,
+    "class_counts": {
+      "REAL": 21196,
+      "FAKE": 17907
+    },
+    "class_distribution": {
+      "REAL": {
+        "count": 21196,
+        "percentage": 54.21
+      },
+      "FAKE": {
+        "count": 17907,
+        "percentage": 45.79
+      }
+    },
+    "word_count_stats": {
+      "mean": 410.45,
+      "median": 378.0,
+      "min": 2,
+      "max": 8148
+    },
+    "char_count_stats": {
+      "mean": 2504.59,
+      "median": 2287.0,
+      "min": 29,
+      "max": 51892
+    },
+    "subjects": {
+      "politicsNews": 11216,
+      "worldnews": 9980,
+      "News": 9050,
+      "politics": 6837,
+      "US_News": 783,
+      "left-news": 705,
+      "Government News": 532
+    },
+    "cleaning_report": {
+      "initial_rows": 44898,
+      "missing_labels_removed": 0,
+      "empty_text_removed": 0,
+      "duplicates_removed": 5795,
+      "final_rows": 39103
+    }
+  },
+  "split_info": {
+    "train_samples": 31282,
+    "test_samples": 7821,
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true
+  },
+  "tfidf_params": {
+    "max_features": 25000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 3,
+    "max_df": 0.9,
+    "sublinear_tf": true,
+    "vocabulary_size": 25000
+  },
+  "best_model_metrics": {
+    "model_name": "Linear Support Vector Machine",
+    "accuracy": 0.9972,
+    "precision": 0.9965,
+    "recall": 0.9983,
+    "f1_score": 0.9974,
+    "roc_auc": 0.9998,
+    "confusion_matrix": [
+      [
+        3567,
+        15
+      ],
+      [
+        7,
+        4232
+      ]
+    ],
+    "tn_fake_as_fake": 3567,
+    "fp_fake_as_real": 15,
+    "fn_real_as_fake": 7,
+    "tp_real_as_real": 4232,
+    "classification_report": {
+      "FAKE": {
+        "precision": 0.9980414101846671,
+        "recall": 0.9958123953098827,
+        "f1-score": 0.9969256567915036,
+        "support": 3582.0
+      },
+      "REAL": {
+        "precision": 0.9964680951259712,
+        "recall": 0.998348667138476,
+        "f1-score": 0.9974074946971483,
+        "support": 4239.0
+      },
+      "accuracy": 0.9971870604781997,
+      "macro avg": {
+        "precision": 0.9972547526553192,
+        "recall": 0.9970805312241794,
+        "f1-score": 0.997166575744326,
+        "support": 7821.0
+      },
+      "weighted avg": {
+        "precision": 0.9971886698018756,
+        "recall": 0.9971870604781997,
+        "f1-score": 0.997186814045311,
+        "support": 7821.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n        FAKE       1.00      1.00      1.00      3582\n        REAL       1.00      1.00      1.00      4239\n\n    accuracy                           1.00      7821\n   macro avg       1.00      1.00      1.00      7821\nweighted avg       1.00      1.00      1.00      7821\n"
+  },
+  "model_comparison": [
+    {
+      "model_name": "Logistic Regression",
+      "accuracy": 0.9923,
+      "precision": 0.9895,
+      "recall": 0.9965,
+      "f1_score": 0.9929,
+      "roc_auc": 0.9994,
+      "confusion_matrix": [
+        [
+          3537,
+          45
+        ],
+        [
+          15,
+          4224
+        ]
+      ],
+      "tn_fake_as_fake": 3537,
+      "fp_fake_as_real": 45,
+      "fn_real_as_fake": 15,
+      "tp_real_as_real": 4224,
+      "classification_report": {
+        "FAKE": {
+          "precision": 0.995777027027027,
+          "recall": 0.9874371859296482,
+          "f1-score": 0.9915895710681245,
+          "support": 3582.0
+        },
+        "REAL": {
+          "precision": 0.9894588896697118,
+          "recall": 0.9964614295824487,
+          "f1-score": 0.9929478138222849,
+          "support": 4239.0
+        },
+        "accuracy": 0.9923283467587265,
+        "macro avg": {
+          "precision": 0.9926179583483694,
+          "recall": 0.9919493077560484,
+          "f1-score": 0.9922686924452047,
+          "support": 7821.0
+        },
+        "weighted avg": {
+          "precision": 0.9923525820381945,
+          "recall": 0.9923283467587265,
+          "f1-score": 0.9923257417668698,
+          "support": 7821.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n        FAKE       1.00      0.99      0.99      3582\n        REAL       0.99      1.00      0.99      4239\n\n    accuracy                           0.99      7821\n   macro avg       0.99      0.99      0.99      7821\nweighted avg       0.99      0.99      0.99      7821\n"
+    },
+    {
+      "model_name": "Multinomial Naive Bayes",
+      "accuracy": 0.9613,
+      "precision": 0.9646,
+      "recall": 0.9639,
+      "f1_score": 0.9642,
+      "roc_auc": 0.9923,
+      "confusion_matrix": [
+        [
+          3432,
+          150
+        ],
+        [
+          153,
+          4086
+        ]
+      ],
+      "tn_fake_as_fake": 3432,
+      "fp_fake_as_real": 150,
+      "fn_real_as_fake": 153,
+      "tp_real_as_real": 4086,
+      "classification_report": {
+        "FAKE": {
+          "precision": 0.9573221757322176,
+          "recall": 0.9581239530988275,
+          "f1-score": 0.95772289660946,
+          "support": 3582.0
+        },
+        "REAL": {
+          "precision": 0.9645892351274787,
+          "recall": 0.9639065817409767,
+          "f1-score": 0.9642477876106195,
+          "support": 4239.0
+        },
+        "accuracy": 0.9612581511315689,
+        "macro avg": {
+          "precision": 0.9609557054298481,
+          "recall": 0.9610152674199021,
+          "f1-score": 0.9609853421100397,
+          "support": 7821.0
+        },
+        "weighted avg": {
+          "precision": 0.961260938649557,
+          "recall": 0.9612581511315689,
+          "f1-score": 0.9612594025490987,
+          "support": 7821.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n        FAKE       0.96      0.96      0.96      3582\n        REAL       0.96      0.96      0.96      4239\n\n    accuracy                           0.96      7821\n   macro avg       0.96      0.96      0.96      7821\nweighted avg       0.96      0.96      0.96      7821\n"
+    },
+    {
+      "model_name": "Linear Support Vector Machine",
+      "accuracy": 0.9972,
+      "precision": 0.9965,
+      "recall": 0.9983,
+      "f1_score": 0.9974,
+      "roc_auc": 0.9998,
+      "confusion_matrix": [
+        [
+          3567,
+          15
+        ],
+        [
+          7,
+          4232
+        ]
+      ],
+      "tn_fake_as_fake": 3567,
+      "fp_fake_as_real": 15,
+      "fn_real_as_fake": 7,
+      "tp_real_as_real": 4232,
+      "classification_report": {
+        "FAKE": {
+          "precision": 0.9980414101846671,
+          "recall": 0.9958123953098827,
+          "f1-score": 0.9969256567915036,
+          "support": 3582.0
+        },
+        "REAL": {
+          "precision": 0.9964680951259712,
+          "recall": 0.998348667138476,
+          "f1-score": 0.9974074946971483,
+          "support": 4239.0
+        },
+        "accuracy": 0.9971870604781997,
+        "macro avg": {
+          "precision": 0.9972547526553192,
+          "recall": 0.9970805312241794,
+          "f1-score": 0.997166575744326,
+          "support": 7821.0
+        },
+        "weighted avg": {
+          "precision": 0.9971886698018756,
+          "recall": 0.9971870604781997,
+          "f1-score": 0.997186814045311,
+          "support": 7821.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n        FAKE       1.00      1.00      1.00      3582\n        REAL       1.00      1.00      1.00      4239\n\n    accuracy                           1.00      7821\n   macro avg       1.00      1.00      1.00      7821\nweighted avg       1.00      1.00      1.00      7821\n"
+    }
+  ],
+  "model_sha256": "4c92e0f1a9d20edbc30e1f08462dbdafac8ba3b6b0d949a4f76d9825292ee18f"
+}
