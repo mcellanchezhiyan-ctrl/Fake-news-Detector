@@ -48,3 +48,18 @@ def test_text_preprocessor_transformer_consistency():
     assert out1 == out2
     assert len(out1) == 2
 
+
+def test_clean_text_strips_publisher_artifacts_and_normalizes_quotes():
+    reuters_text = "WASHINGTON (Reuters) - Officials said they don’t expect delays - The New York Times"
+    cleaned = clean_text(reuters_text)
+    assert "reuters" not in cleaned
+    assert "new york times" not in cleaned
+    assert "dont" not in cleaned  # curly apostrophe normalized consistently with ASCII apostrophe
+
+    blog_text = "Claim here. Featured image via Getty Images. Follow John on Twitter @johnnews"
+    cleaned_blog = clean_text(blog_text)
+    assert "getty" not in cleaned_blog
+    assert "featured" not in cleaned_blog
+    assert "twitter" not in cleaned_blog
+    assert "johnnews" not in cleaned_blog
+

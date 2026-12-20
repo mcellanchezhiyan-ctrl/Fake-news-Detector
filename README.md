@@ -15,11 +15,12 @@ The rapid spread of online misinformation makes automated linguistic screening t
 ## 2. Key Features
 
 - **Automated Dataset Management:** Supports single CSVs or ISOT `True.csv` + `Fake.csv` splits, with schema validation, missing-value handling, duplicate removal, label normalization, and corpus statistics.
-- **Consistent NLP Preprocessing:** Reusable `TextPreprocessor` Scikit-learn transformer performing HTML/URL/email removal, Unicode accent folding, lowercase normalization, tokenization, stopword removal, and WordNet lemmatization.
+- **Consistent Artifact-Free NLP Preprocessing:** Reusable `TextPreprocessor` Scikit-learn transformer performing HTML/URL/email/handle removal, typographic quote normalization, wire-service dateline & publisher boilerplate stripping (preventing source-identity shortcuts like `(Reuters)` or `Getty Images`), Unicode accent folding, lowercase normalization, tokenization, stopword removal, and WordNet lemmatization.
 - **Leakage-Free TF-IDF Feature Extraction:** `TfidfVectorizer` (unigrams & bigrams, sublinear TF scaling) fitted strictly on training splits inside a Scikit-learn `Pipeline`.
 - **Multi-Model Comparison:** Trains and compares **Logistic Regression**, **Multinomial Naive Bayes**, and **Linear Support Vector Machine (LinearSVC)** on identical stratified train/test splits (`random_state=42`), dynamically selecting and persisting the best model via `joblib` with SHA-256 integrity verification.
 - **Comprehensive Evaluation:** Computes Accuracy, Precision, Recall, F1-score, ROC-AUC, and Confusion Matrix, and generates dark-themed evaluation charts (`class_distribution.png`, `model_comparison.png`, `confusion_matrix_best.png`, `roc_curve.png`).
-- **Interactive Streamlit Dashboard:** Four-page dark-themed UI (`Home Dashboard`, `News Analysis`, `Model Performance`, `About Project`) with honest probability/decision-score reporting and top contributing n-gram explanations.
+- **Live 10-Source Trusted Web Screening Agent:** Concurrently queries **10 predefined authoritative outlets** (Reuters, AP News, BBC News, The Guardian, NPR, Variety, The Hollywood Reporter, IGN, The Verge, and Snopes) via site-scoped RSS + `BeautifulSoup` excerpt extraction, evaluates relevance and negation/debunk stance, and rectifies standalone ML false positives or false negatives.
+- **Website-Grade Hybrid Streamlit UI:** Query-first dark-themed verification interface (`Verify News`, `Trusted Sources (10)`, `Model & Evaluation`, `About`) with one-click example queries, a 10-source live status matrix, clickable trusted evidence cards, and transparent ML decision-score + n-gram explanations.
 
 ---
 
@@ -28,7 +29,7 @@ The rapid spread of online misinformation makes automated linguistic screening t
 - **Core:** Python 3, Pandas, NumPy
 - **NLP & ML:** NLTK, Scikit-learn, Joblib
 - **Visualization:** Matplotlib, Seaborn
-- **Web UI:** Streamlit
+- **Web UI & Live Screening:** Streamlit, Requests, BeautifulSoup4
 - **Testing:** Pytest
 
 ---
@@ -65,7 +66,9 @@ Fake nerws detector/
 │   ├── feature_extraction.py      # Configurable TF-IDF vectorizer builder
 │   ├── train.py                   # Training, comparison, & model persistence
 │   ├── evaluation.py              # Metrics, plots, JSON & Markdown reports
-│   └── predict.py                 # Safe model loading, input validation, inference
+│   ├── predict.py                 # Safe model loading, input validation, inference
+│   ├── web_verifier.py            # 10-source trusted web screening & BeautifulSoup scraper
+│   └── hybrid_analyzer.py         # Hybrid ML + trusted-source verdict fusion engine
 │
 ├── dashboard/
 │   ├── __init__.py
@@ -78,7 +81,8 @@ Fake nerws detector/
 │   ├── test_data_loader.py
 │   ├── test_preprocessing.py
 │   ├── test_training.py
-│   └── test_prediction.py
+│   ├── test_prediction.py
+│   └── test_web_verifier.py
 │
 └── reports/
     └── evaluation/                # Generated evaluation charts & reports
@@ -88,9 +92,10 @@ Fake nerws detector/
 
 ## 5. Dataset Source
 
-This project uses the **ISOT Fake News Dataset** (University of Victoria):
-- Official page: https://onlineacademiccommunity.uvic.ca/isot/2022/11/27/fake-news-detection-datasets/
-- Mirror used by `src/download_dataset.py`: `StevenPeutz/Disinformation-NLP` (`DATA/UVIC-ISOT/True.csv.gz` and `Fake.csv.gz`)
+This project uses the **WELFake Multi-Publisher Fake News Dataset** (Verma et al., *IEEE Transactions on Computational Social Systems*, 2021 — 72,134 articles merging **Kaggle, McIntire, Reuters/ISOT, and BuzzFeed Political** to prevent single-publisher bias):
+- Official Zenodo release: https://zenodo.org/records/4561253
+- Fast Parquet mirror used by `src/download_dataset.py`: https://huggingface.co/datasets/davanstrien/WELFake (labels explicitly verified during download and normalized to canonical `REAL` / `FAKE` strings in `data/raw/fake_news_dataset.csv`)
+- `src/data_loader.py` also supports ISOT `True.csv` + `Fake.csv` or any custom CSV via `--dataset`.
 
 ---
 
@@ -104,7 +109,7 @@ python -m venv .venv
 # 2. Install dependencies
 python -m pip install -r requirements.txt
 
-# 3. Download the ISOT Fake News Dataset into data/raw/
+# 3. Download and verify the WELFake multi-publisher dataset into data/raw/
 python -m src.download_dataset
 ```
 
@@ -149,21 +154,21 @@ python -m pytest -v
 
 ## 10. Model Evaluation Methodology & Measured Results
 
-Models are evaluated on the held-out stratified 20% test split (7,821 articles from 39,103 deduplicated ISOT articles; 5,795 exact duplicates removed before splitting) using Accuracy, Precision, Recall, F1-score, ROC-AUC, and Confusion Matrix.
+Models are evaluated on the held-out stratified 20% test split (12,736 articles from 63,676 deduplicated WELFake articles; 8,458 duplicates/empty records removed before splitting) using Accuracy, Precision, Recall, F1-score, ROC-AUC, and Confusion Matrix. Wire-service datelines, publisher suffixes, and scraper boilerplate are stripped in preprocessing, and linear models use `fit_intercept=False` on L2-normalized TF-IDF vectors to prevent negative intercept bias against shorter or out-of-domain real articles.
 
 ### Reproducible Test-Set Comparison (`python -m src.train`)
 
 | Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
 |-------|----------|-----------|--------|----------|---------|
-| Logistic Regression | 0.9923 | 0.9895 | 0.9965 | 0.9929 | 0.9994 |
-| Multinomial Naive Bayes | 0.9613 | 0.9646 | 0.9639 | 0.9642 | 0.9923 |
-| **Linear Support Vector Machine** *(Selected)* | **0.9972** | **0.9965** | **0.9983** | **0.9974** | **0.9998** |
+| Logistic Regression | 0.9343 | 0.9350 | 0.9454 | 0.9402 | 0.9839 |
+| Multinomial Naive Bayes | 0.8657 | 0.8952 | 0.8543 | 0.8742 | 0.9358 |
+| **Linear Support Vector Machine** *(Selected)* | **0.9437** | **0.9452** | **0.9521** | **0.9487** | **0.9873** |
 
-**Selected Model Confusion Matrix (7,821 test articles):**
-- True Negatives (FAKE → FAKE): `3,567`
-- False Positives (FAKE → REAL): `15`
-- False Negatives (REAL → FAKE): `7`
-- True Positives (REAL → REAL): `4,232`
+**Selected Model Confusion Matrix (12,736 test articles):**
+- True Negatives (FAKE → FAKE): `5,394`
+- False Positives (FAKE → REAL): `384`
+- False Negatives (REAL → FAKE): `333`
+- True Positives (REAL → REAL): `6,625`
 
 ### Error Analysis Considerations
 - **False Positives (FAKE predicted as REAL):** Misleading or fabricated content is presented as likely authentic, risking misinformation spread.
@@ -195,7 +200,7 @@ The dark-themed Streamlit dashboard (`streamlit run app.py`) includes four secti
 
 ### Limitations
 - **Style vs. Factuality:** TF-IDF + linear models learn lexical and stylistic patterns, not factual truth.
-- **Domain & Temporal Drift:** Trained on historical ISOT news articles; performance may degrade on different topics, satire, or newer writing styles.
+- **Domain & Temporal Drift:** Trained on the multi-publisher WELFake corpus; performance may still degrade on unseen topics, satire, or newer writing styles.
 
 ### Future Improvements
 - Cross-dataset evaluation (e.g., WELFake, LIAR) for stronger domain generalization.

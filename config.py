@@ -49,9 +49,12 @@ TFIDF_MAX_DF: float = 0.90
 TFIDF_SUBLINEAR_TF: bool = True
 
 # Model training defaults
+# fit_intercept=False prevents length/prior intercept bias against shorter or
+# out-of-domain real news articles on L2-normalized TF-IDF document vectors.
 LOGISTIC_REGRESSION_PARAMS = {
     "max_iter": 1000,
     "C": 1.0,
+    "fit_intercept": False,
     "random_state": RANDOM_STATE,
     "solver": "liblinear",
 }
@@ -59,11 +62,92 @@ MULTINOMIAL_NB_PARAMS = {
     "alpha": 0.5,
 }
 LINEAR_SVC_PARAMS = {
-    "C": 1.0,
+    "C": 0.5,
+    "fit_intercept": False,
     "random_state": RANDOM_STATE,
     "max_iter": 2000,
 }
 
 # Dataset source documentation
-DATASET_SOURCE_NAME: str = "ISOT Fake News Dataset (University of Victoria)"
-DATASET_SOURCE_URL: str = "https://onlineacademiccommunity.uvic.ca/isot/2022/11/27/fake-news-detection-datasets/"
+DATASET_SOURCE_NAME: str = "WELFake Multi-Publisher Fake News Dataset (Verma et al., IEEE TCSS 2021)"
+DATASET_SOURCE_URL: str = "https://zenodo.org/records/4561253"
+
+# Web Screening Agent settings (10 predefined trusted sources)
+MIN_QUERY_LENGTH: int = 10
+WEB_VERIFY_TIMEOUT: int = 8
+WEB_VERIFY_MAX_WORKERS: int = 5
+WEB_SCRAPE_TOP_N: int = 4
+WEB_MAX_ITEMS_PER_SOURCE: int = 4
+
+TRUSTED_NEWS_SOURCES = [
+    {
+        "id": "reuters",
+        "name": "Reuters",
+        "domain": "reuters.com",
+        "category": "Global News",
+        "homepage": "https://www.reuters.com",
+    },
+    {
+        "id": "apnews",
+        "name": "AP News",
+        "domain": "apnews.com",
+        "category": "Global News",
+        "homepage": "https://apnews.com",
+    },
+    {
+        "id": "bbc",
+        "name": "BBC News",
+        "domain": "bbc.com",
+        "category": "World & Culture",
+        "homepage": "https://www.bbc.com/news",
+    },
+    {
+        "id": "guardian",
+        "name": "The Guardian",
+        "domain": "theguardian.com",
+        "category": "World, Culture & Film",
+        "homepage": "https://www.theguardian.com",
+    },
+    {
+        "id": "npr",
+        "name": "NPR",
+        "domain": "npr.org",
+        "category": "General & Culture",
+        "homepage": "https://www.npr.org",
+    },
+    {
+        "id": "variety",
+        "name": "Variety",
+        "domain": "variety.com",
+        "category": "Film & Entertainment",
+        "homepage": "https://variety.com",
+    },
+    {
+        "id": "thr",
+        "name": "The Hollywood Reporter",
+        "domain": "hollywoodreporter.com",
+        "category": "Film & Entertainment",
+        "homepage": "https://www.hollywoodreporter.com",
+    },
+    {
+        "id": "ign",
+        "name": "IGN",
+        "domain": "ign.com",
+        "category": "Entertainment & Sci-Fi",
+        "homepage": "https://www.ign.com",
+    },
+    {
+        "id": "verge",
+        "name": "The Verge",
+        "domain": "theverge.com",
+        "category": "Tech & Entertainment",
+        "homepage": "https://www.theverge.com",
+    },
+    {
+        "id": "snopes",
+        "name": "Snopes",
+        "domain": "snopes.com",
+        "category": "Fact-Checking",
+        "homepage": "https://www.snopes.com",
+    },
+]

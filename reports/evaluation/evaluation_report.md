@@ -1,22 +1,22 @@
 # Fake News Detection — Model Evaluation Report
 
 **Selected Best Model:** `Linear Support Vector Machine`
-**Test Set Size:** 7,821 articles
+**Test Set Size:** 12,736 articles
 
 ## Model Comparison (Test Set)
 
 | Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
 |-------|----------|-----------|--------|----------|---------|
-| Logistic Regression | 0.9923 | 0.9895 | 0.9965 | 0.9929 | 0.9994 |
-| Multinomial Naive Bayes | 0.9613 | 0.9646 | 0.9639 | 0.9642 | 0.9923 |
-| Linear Support Vector Machine | 0.9972 | 0.9965 | 0.9983 | 0.9974 | 0.9998 |
+| Logistic Regression | 0.9343 | 0.9350 | 0.9454 | 0.9402 | 0.9839 |
+| Multinomial Naive Bayes | 0.8657 | 0.8952 | 0.8543 | 0.8742 | 0.9358 |
+| Linear Support Vector Machine | 0.9437 | 0.9452 | 0.9521 | 0.9487 | 0.9873 |
 
 ## Best Model Error Analysis (`Linear Support Vector Machine`)
 
-- **True Negatives (FAKE correctly predicted as FAKE):** 3,567
-- **False Positives (FAKE misclassified as REAL):** 15
-- **False Negatives (REAL misclassified as FAKE):** 7
-- **True Positives (REAL correctly predicted as REAL):** 4,232
+- **True Negatives (FAKE correctly predicted as FAKE):** 5,394
+- **False Positives (FAKE misclassified as REAL):** 384
+- **False Negatives (REAL misclassified as FAKE):** 333
+- **True Positives (REAL correctly predicted as REAL):** 6,625
 
 ### Understanding False Positives vs. False Negatives
 
